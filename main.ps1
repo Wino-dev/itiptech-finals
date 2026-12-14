@@ -177,8 +177,9 @@ function MainMenu {
         Write-Output "[2] Local User and Group Management"
         Write-Output "[3] Process and Service Management"
         Write-Output "[0] Exit"
-        $choice = "$(Read-Host 'Enter your choice')".Trim()
-        switch ($choice) {
+        
+        $key = [Console]::ReadKey($true)  
+        switch ($key.KeyChar) {
             "1" { PCMaintenance }
             "2" { UserAndGroupManagement }
             "3" { ProcessAndService }
