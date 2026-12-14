@@ -15,6 +15,49 @@ function PCMaintenance {
     }
 }
 
+
+function Show-UsersAndGroups 
+{
+    Clear-Host
+    Get-LocalUser | Format-Table Name, Enabled, Description
+    Get-LocalGroup | Format-Table Name, Description
+    Write-Output "Press any key to go back..."
+    [Console]::ReadKey($true) | Out-Null
+}
+
+function Edit-GroupMembership 
+{
+    Clear-Host
+    $user = Read-Host "Enter username"
+    $group = Read-Host "Enter group name"
+    $action = Read-Host "Add or Remove? (a/r)"
+
+    try {
+        if ($action -eq "a") 
+        {
+            Add-LocalGroupMember $group $user
+            Write-Output "Added '$user' to '$group'."
+        }
+        elseif ($action -eq "r") 
+        {
+            Remove-LocalGroupMember $group $user
+            Write-Output "Removed '$user' from '$group'."
+        }
+        else 
+        {
+            Write-Output "Invalid choice. Type 'a' or 'r' only."
+        }
+    }
+    catch 
+    {
+        Write-Output "Error: $($_.Exception.Message)"
+    }
+
+    Write-Output "Press any key to go back..."
+    [Console]::ReadKey($true) | Out-Null
+}
+
+
 function UserAndGroupManagement {
     while ($true) {
         Clear-Host 
@@ -26,6 +69,8 @@ function UserAndGroupManagement {
         Write-Output "[0] Back to Main Menu"
         $key = [Console]::ReadKey($true)  
         switch ($key.KeyChar) {
+            "1" { Show-UsersAndGroups }
+            "5" { New-LocalUserPrompt}
             "0" { return }
         }
     }
