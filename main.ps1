@@ -81,8 +81,8 @@ function PCMaintenance {
         Write-Output "[5] Flush DNS Cache"
         Write-Output "[6] Run all clean-up tasks"
         Write-Output "[0] Back to Main Menu"
-        $choice = "$(Read-Host 'Enter your choice')".Trim()
-        switch ($choice) {
+        $key = [Console]::ReadKey($true)  
+        switch ($key.KeyChar) {
             "0" { return }
             default { Write-Host "Invalid or unavailable option." -ForegroundColor Red; Wait-AnyKey }
         }
@@ -162,8 +162,8 @@ function ProcessAndService {
         Write-Output "[3] List services filtered by status"
         Write-Output "[4] Change a service startup type"
         Write-Output "[0] Back to Main Menu"
-        $choice = "$(Read-Host 'Enter your choice')".Trim()
-        switch ($choice) {
+        $key = [Console]::ReadKey($true)  
+        switch ($key.KeyChar) {
             "0" { return }
             default { Write-Host "Invalid or unavailable option." -ForegroundColor Red; Wait-AnyKey }
         }
@@ -177,7 +177,7 @@ function MainMenu {
         Write-Output "[2] Local User and Group Management"
         Write-Output "[3] Process and Service Management"
         Write-Output "[0] Exit"
-        
+
         $key = [Console]::ReadKey($true)  
         switch ($key.KeyChar) {
             "1" { PCMaintenance }
